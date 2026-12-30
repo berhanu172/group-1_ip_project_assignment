@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shelfwise Library</title>
+
+  <!-- Bootstrap gives us ready-made layout, form, and button styles. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The Bootstrap navbar keeps the brand and favorites button together. -->
+  <nav class="navbar bg-white border-bottom py-3">
+    <div class="container">
+      <a class="navbar-brand logo" href="#top">Shelfwise<span>.</span></a>
+      <button id="favoritesButton" class="btn btn-outline-success" type="button">
+        Show favorites (<span id="favoriteCount">0</span>)
+      </button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Sliding pictures at the top -->
+    <div class="container pt-4">
+      <div id="topSlides" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active"><img src="images/library-room.jpg" class="d-block w-100 slide-image" alt="Library room"></div>
+          <div class="carousel-item"><img src="images/slide-shelves.svg" class="d-block w-100 slide-image" alt="Drawing of full bookshelves"></div>
+          <div class="carousel-item"><img src="images/slide-desk.svg" class="d-block w-100 slide-image" alt="Drawing of a reading desk with an open book"></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#topSlides" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous picture</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#topSlides" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next picture</span></button>
+      </div>
+    </div>
+
+    <section class="welcome-section py-5">
+      <div class="container">
+        <p class="small-heading">STUDENT LIBRARY</p>
+        <h1 class="display-4">Find your next <em>good idea.</em></h1>
+        <p class="lead">Search books, explore subjects, and save the ones you like.</p>
+        <p class="book-count mb-0"><span id="collectionSize">10</span> books in the collection</p>
+      </div>
+    </section>
+
+    <section id="collection" class="container py-5">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+        <div>
+          <p class="small-heading mb-2">BROWSE THE SHELVES</p>
+          <h2 class="section-heading">Library catalog</h2>
+        </div>
+        <p id="resultsCount" class="text-secondary mb-1">Showing 10 books</p>
+      </div>
+
+      <!-- Bootstrap's row and col classes arrange the search and filters. -->
+      <form id="searchForm" class="row g-3 mb-2" role="search">
+        <div class="col-12 col-md-6 col-lg-5">
+          <label class="form-label" for="searchInput">Search title or author</label>
+          <input id="searchInput" class="form-control" type="search" placeholder="For example: Sapiens" aria-describedby="searchError">
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label" for="subjectFilter">Subject</label>
+          <select id="subjectFilter" class="form-select">
+            <option value="all">All subjects</option>
+            <option value="Technology">Technology</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Theology">Theology</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <label class="form-label" for="yearFilter">Year</label>
+          <select id="yearFilter" class="form-select">
+            <option value="all">All years</option>
+            <option value="2012">2012</option>
+            <option value="2019">2019</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2 col-lg-3">
+          <label class="form-label" for="sortFilter">Sort by</label>
+          <select id="sortFilter" class="form-select">
+            <option value="title">Title (A–Z)</option>
+            <option value="author">Author (A–Z)</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </form>
+      <p id="searchError" class="text-danger small mt-2" role="alert" hidden></p>
+
+      <!-- Bootstrap row and column classes make responsive book cards. -->
+      <div id="bookList" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mt-2" aria-label="Books">
+        <article class="col" data-book-id="java-crash-course">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/java-crash-course.pdf" target="_blank" aria-label="Open the Java Crash Course PDF"><img class="cover-image card-img-top" src="images/java-crash-course.jpg" alt="Java Crash Course cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="java-crash-course" type="button">Java Crash Course</button></h3>
+              <p class="book-author">by Dr. Edward Lavieri Jr.</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="java-crash-course" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="java-crash-course" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="html-css-essentials">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/html-css-essentials.pdf" target="_blank" aria-label="Open the HTML &amp; CSS Essentials For Dummies PDF"><img class="cover-image card-img-top" src="images/html-css-essentials.jpg" alt="HTML &amp; CSS Essentials For Dummies cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="html-css-essentials" type="button">HTML &amp; CSS Essentials For Dummies</button></h3>
+              <p class="book-author">by Paul McFedries</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="html-css-essentials" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="html-css-essentials" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="go-programming-cookbook">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/go-programming-cookbook.pdf" target="_blank" aria-label="Open the go programming cookbook PDF"><img class="cover-image card-img-top" src="images/go-programming-cookbook.jpg" alt="Go Programming Cookbook cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="go-programming-cookbook" type="button">Go Programming Cookbook</button></h3>
+              <p class="book-author">by Aaron Torres</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="go-programming-cookbook" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="go-programming-cookbook" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="python-tutorial">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/python-tutorial.pdf" target="_blank" aria-label="Open the python tutorial PDF"><img class="cover-image card-img-top" src="images/python-tutorial.jpg" alt="Python Tutorial (Codes) cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="python-tutorial" type="button">Python Tutorial (Codes)</button></h3>
+              <p class="book-author">by Mustafa Germec</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="python-tutorial" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="python-tutorial" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="discrete-math">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/discrete-math.pdf" target="_blank" aria-label="Open the discrete math PDF"><img class="cover-image card-img-top" src="images/discrete-math.jpg" alt="Discrete Mathematics: An Open Introduction cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Mathematics</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="discrete-math" type="button">Discrete Mathematics: An Open Introduction</button></h3>
+              <p class="book-author">by Oscar Levin</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="discrete-math" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="discrete-math" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="web-pentest">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/web-pentest.pdf" target="_blank" aria-label="Open the web pentest PDF"><img class="cover-image card-img-top" src="images/web-pentest.jpg" alt="Web Penetration Testing cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="web-pentest" type="button">Web Penetration Testing</button></h3>
+              <p class="book-author">by Nathan Beckford</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="web-pentest" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="web-pentest" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="tailwind-css">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/tailwind-css.pdf" target="_blank" aria-label="Open the tailwind css PDF"><img class="cover-image card-img-top" src="images/tailwind-css.jpg" alt="Modern CSS with Tailwind cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="tailwind-css" type="button">Modern CSS with Tailwind</button></h3>
+              <p class="book-author">by Noel Rappin</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="tailwind-css" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="tailwind-css" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="database-web">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/database-web.pdf" target="_blank" aria-label="Open the database web PDF"><img class="cover-image card-img-top" src="images/database-web.jpg" alt="Database-Driven Web Development cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="database-web" type="button">Database-Driven Web Development</button></h3>
+              <p class="book-author">by Thomas Valentine</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="database-web" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="database-web" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="experience-of-god">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/experience-of-god.pdf" target="_blank" aria-label="Open the PDF of The Experience of God, Volume 5"><img class="cover-image card-img-top" src="images/experience-of-god.jpg" alt="The Experience of God, Volume 5 cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Theology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="experience-of-god" type="button">The Experience of God, Volume 5</button></h3>
+              <p class="book-author">by Dumitru Staniloae</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="experience-of-god" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="experience-of-god" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="col" data-book-id="go-cookbook">
+          <div class="card h-100 shadow-sm">
+            <a href="pdfs/go-cookbook.pdf" target="_blank" aria-label="Open the go cookbook PDF"><img class="cover-image card-img-top" src="images/go-cookbook.jpg" alt="Go Cookbook cover"></a>
+            <div class="card-body d-flex flex-column">
+              <p class="book-subject">Technology</p>
+              <h3 class="h5 mb-2"><button class="book-title-button details-button btn btn-link text-decoration-none text-start" data-book-id="go-cookbook" type="button">Go Cookbook</button></h3>
+              <p class="book-author">by Sau Sheong Chang</p>
+              <button class="details-button details-link btn btn-link p-0 align-self-start mb-2" data-book-id="go-cookbook" type="button" aria-expanded="false">Show details</button>
+              <div class="mt-auto pt-2">
+                <button class="btn btn-outline-success favorite-button" data-book-id="go-cookbook" type="button">Save favorite</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div id="emptyMessage" class="alert alert-light text-center p-5 mt-3" hidden>
+        <h3>No books found</h3>
+        <p>Try changing your search or filters.</p>
+        <button id="resetButton" class="btn btn-outline-success" type="button">Clear search and filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4 text-center text-secondary border-top">
+    Shelfwise Library · Read a little. Think a lot.
+  </footer>
+
+  <!-- Load Bootstrap JavaScript before our own JavaScript file. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

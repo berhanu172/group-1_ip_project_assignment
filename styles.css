@@ -1,0 +1,105 @@
+/* These few rules add Shelfwise colors to Bootstrap's ready-made styles. */
+body {
+  background: #f5f2e9;
+  color: #23342b;
+  font-family: Arial, sans-serif;
+}
+
+.logo {
+  color: #234a3d;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo:hover { color: #234a3d; }
+.logo span, h1 em { color: #bc6e51; }
+
+.welcome-section { background: #e8ede4; }
+.small-heading {
+  color: #64745e;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1, h2, h3 { font-family: Georgia, serif; }
+h1 em { font-weight: normal; }
+.section-heading { font-size: 34px; }
+.book-count { color: #45614f; }
+
+/* Each book gets a simple colored cover made from its title and year. */
+.book-cover {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: white;
+  text-align: center;
+}
+.cover-label { font-size: 10px; letter-spacing: 1px; }
+.cover-title {
+  margin: 12px 0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+.cover-year { font-size: 12px; }
+.book-subject {
+  margin: 15px 0 6px;
+  color: #8c7651;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* Keep the title button looking like a heading, while Bootstrap handles focus. */
+.book-title-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #234a3d;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  text-align: left;
+}
+.book-title-button:hover { color: #bc6e51; }
+.book-author { color: #74796f; font-size: 13px; }
+
+@media (max-width: 575px) {
+  .book-cover { min-height: 155px; padding: 11px; }
+  .cover-title { font-size: 16px; }
+}
+
+/* Cover color for each book */
+
+/* Picture cover: show the whole image at the same height as other covers */
+.cover-image { height: 190px; object-fit: contain; background: #fff; }
+@media (max-width: 575px) { .cover-image { height: 320px; } }
+
+/* Top slideshow */
+.slide-image { height: 240px; object-fit: contain; background: #234a3d; border-radius: 10px; }
+
+/* Full-page moving background */
+html { background: #f4f1e8; }
+body { background: transparent; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* The light layer on top keeps the text easy to read */
+  background:
+    linear-gradient(rgba(244, 241, 232, 0.72), rgba(244, 241, 232, 0.72)),
+    url("images/library-room.jpg") center / cover no-repeat;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.18) translate(-3%, -2%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
