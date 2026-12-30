@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/images/:file", "destination": "/:file" },
+    { "source": "/pdfs/:file", "destination": "/:file" }
+  ]
+}
